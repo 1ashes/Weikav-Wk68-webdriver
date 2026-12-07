@@ -15,6 +15,19 @@ const NAV = [
   { id: 'wpm', label: 'WPM Tester', hint: 'Typing practice' },
 ] as const;
 
+const NCS_TRACKS = [
+  { title: 'Fade', artist: 'Alan Walker', url: 'https://www.youtube.com/watch?v=bM7SZ5SBzyY' },
+  { title: 'We Are', artist: 'Jo Cohen & Whales', url: 'https://ncs.io/jcswweare' },
+  { title: 'Light It Up', artist: 'Robin Hustin x TobiMorrow', url: 'https://ncs.io/lightitup' },
+  { title: 'Why We Lose', artist: 'Cartoon, Jéja & Coleman Trapp', url: 'https://ncs.io/whywelose' },
+  { title: 'Why Do I?', artist: 'Unknown Brain & Bri Tolani', url: 'https://ncs.io/whydoi' },
+  { title: 'Blank', artist: 'Disfigure', url: 'https://ncs.io/blank' },
+  { title: 'Sky High', artist: 'Elektronomia', url: 'https://ncs.io/skyhigh' },
+  { title: 'Heroes Tonight', artist: 'Janji & Johnning', url: 'https://ncs.io/ht' },
+  { title: 'Invincible', artist: 'DEAF KEV', url: 'https://ncs.io/invincible' },
+  { title: 'My Heart', artist: 'Different Heaven & EH!DE', url: 'https://ncs.io/myheart' },
+] as const;
+
 type ViewId = (typeof NAV)[number]['id'] | 'tools';
 
 const BACKUP_PROMPT_DISMISSED_KEY = 'wk68-web:backup-prompt-dismissed';
@@ -233,6 +246,31 @@ export default function App() {
             ))}
           </nav>
         </div>
+
+        {view !== 'wpm' ? (
+          <details className="music-links">
+            <summary>Take me back to the old times</summary>
+            <p>Open an official track page to listen in another tab.</p>
+            <a
+              className="music-playlist-link"
+              href="https://ncs.io/playlist/ncs-classics-nostalgic-music"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Browse NCS Classics · 150 tracks
+            </a>
+            <ul className="music-track-list">
+              {NCS_TRACKS.map((track) => (
+                <li key={track.title}>
+                  <a href={track.url} target="_blank" rel="noreferrer">
+                    <span>{track.title}</span>
+                    <small>{track.artist}</small>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : null}
 
         <div className="side-spacer" />
 

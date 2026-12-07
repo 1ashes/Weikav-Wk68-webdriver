@@ -40,6 +40,8 @@ The WPM Tester is available from the sidebar with or without a connected keyboar
 
 The appearance selector offers six muted walnut, blue and red-inspired themes, with both dark and light options. A separate font toggle switches between the default system font and the included Monocraft Minecraft-style font; both preferences are saved in the browser.
 
+The sidebar's **Take me back to the old times** menu links to the NCS Classics playlist and selected official track pages. Music opens in a new tab and is not bundled or embedded in the configurator.
+
 ## Quick start
 
 ```bash
