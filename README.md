@@ -2,6 +2,8 @@
 
 A browser-based configurator for the **Weikav WK68** (65% layout, 66 keys, rotary knob, per-key RGB + bottom light). It talks to the keyboard directly over **WebHID** — no installer, no background service, no vendor software.
 
+**Live site: [Open the WK68 web configurator](https://1ashes.github.io/Weikav-Wk68-webdriver/)**
+
 Built with Vite, React and TypeScript. Static build, MIT licensed, installable on GitHub Pages.
 
 > Unofficial community project. Not affiliated with Weikav. Use at your own risk.
