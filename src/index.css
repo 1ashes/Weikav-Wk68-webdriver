@@ -402,6 +402,13 @@ a {
   letter-spacing: 0.02em;
 }
 
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .brand-text {
   display: flex;
   flex-direction: column;

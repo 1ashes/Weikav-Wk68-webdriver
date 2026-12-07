@@ -6,6 +6,7 @@ import { Keymap } from './components/Keymap';
 import { Macros } from './components/Macros';
 import { Lab } from './components/Lab';
 import { WpmTester } from './components/WpmTester';
+import weikavLogo from './assets/weikav-logo.png';
 
 const NAV = [
   { id: 'lighting', label: 'Lighting', hint: 'Effects & per-key' },
@@ -196,7 +197,9 @@ export default function App() {
     <div className="app">
       <aside className="sidebar">
         <button type="button" className="brand" onClick={() => setView('lighting')}>
-          <span className="brand-mark">WK</span>
+          <span className="brand-mark">
+            <img src={weikavLogo} alt="" aria-hidden="true" />
+          </span>
           <span className="brand-text">
             <strong>WK68</strong>
             <span>web configurator</span>
