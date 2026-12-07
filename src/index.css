@@ -1,5 +1,29 @@
 /* ------------------------------------------------------------------ base */
 
+@font-face {
+  font-family: Monocraft;
+  src: url('./assets/fonts/Monocraft-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Monocraft;
+  src: url('./assets/fonts/Monocraft-SemiBold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Monocraft;
+  src: url('./assets/fonts/Monocraft-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   --bg: #080706;
   --bg-2: #0b0908;
@@ -32,6 +56,10 @@
   font-feature-settings: 'liga' 0, 'calt' 0;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+:root[data-font='minecraft'] {
+  font-family: Monocraft, ui-monospace, 'Cascadia Code', monospace;
 }
 
 :root[data-theme='linen'] {
@@ -563,6 +591,61 @@ a {
   gap: 10px;
   padding-top: 14px;
   border-top: 1px solid var(--border);
+}
+
+.font-mode-control {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0 2px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.font-mode-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.font-mode-button:hover {
+  border-color: var(--accent-line);
+}
+
+.font-mode-switch {
+  display: flex;
+  align-items: center;
+  width: 30px;
+  height: 16px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: background 0.16s ease;
+}
+
+.font-mode-switch > span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cream);
+  transition: transform 0.16s ease;
+}
+
+.font-mode-button[aria-pressed='true'] .font-mode-switch {
+  background: var(--accent-strong);
+}
+
+.font-mode-button[aria-pressed='true'] .font-mode-switch > span {
+  transform: translateX(14px);
 }
 
 .theme-picker {
@@ -2530,6 +2613,18 @@ details > summary {
     width: auto;
   }
 
+  .side-foot .font-mode-control {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+  }
+
+  .side-foot .font-mode-button {
+    width: auto;
+    min-width: 120px;
+  }
+
   .side-foot .theme-picker select {
     width: auto;
     min-width: 154px;
@@ -2652,6 +2747,15 @@ details > summary {
 
   .side-device {
     justify-content: space-between;
+  }
+
+  .side-foot {
+    flex-wrap: wrap;
+  }
+
+  .side-foot .font-mode-control,
+  .side-foot .theme-picker {
+    flex: 1 1 140px;
   }
 
   .brand-text span {

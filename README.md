@@ -38,7 +38,7 @@ After a physical connection, the configurator recommends creating a backup of th
 
 The WPM Tester is available from the sidebar with or without a connected keyboard. It uses fifteen original passages, shuffled for each test, with 1-, 3- and 5-minute durations. The current sentence and dimmed previews of the remaining sentences are shown; completing the current sentence reveals the next with a short fade-up transition. Press **Esc** to end early and view the results. Results include words per minute, accuracy and mistake count. There is no leaderboard or server-side score storage.
 
-The appearance selector offers six muted walnut, blue and red-inspired themes, with both dark and light options.
+The appearance selector offers six muted walnut, blue and red-inspired themes, with both dark and light options. A separate font toggle switches between the default system font and the included Monocraft Minecraft-style font; both preferences are saved in the browser.
 
 ## Quick start
 

@@ -28,6 +28,7 @@ const THEMES = [
 ] as const;
 
 type ThemeId = (typeof THEMES)[number]['id'];
+type FontMode = 'default' | 'minecraft';
 
 function isThemeId(value: string): value is ThemeId {
   return THEMES.some((option) => option.id === value);
@@ -110,6 +111,9 @@ export default function App() {
     if (saved === 'dark') return 'walnut';
     return saved && isThemeId(saved) ? saved : 'walnut';
   });
+  const [fontMode, setFontMode] = useState<FontMode>(() =>
+    window.localStorage.getItem('wk68-web:font') === 'minecraft' ? 'minecraft' : 'default',
+  );
   const [backupPromptDismissed, setBackupPromptDismissed] = useState(
     () => window.localStorage.getItem(BACKUP_PROMPT_DISMISSED_KEY) === 'true',
   );
@@ -139,6 +143,11 @@ export default function App() {
       theme === 'linen' || theme === 'steel' || theme === 'rosewood' ? 'light' : 'dark';
     window.localStorage.setItem('wk68-web:theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.dataset.font = fontMode;
+    window.localStorage.setItem('wk68-web:font', fontMode);
+  }, [fontMode]);
 
   useEffect(() => {
     if (showBackupPrompt) backupPromptButtonRef.current?.focus();
@@ -267,6 +276,19 @@ export default function App() {
         </div>
 
         <div className="side-foot">
+          <div className="font-mode-control">
+            <span>Font</span>
+            <button
+              type="button"
+              className="font-mode-button"
+              aria-label="Minecraft font"
+              aria-pressed={fontMode === 'minecraft'}
+              onClick={() => setFontMode((current) => (current === 'minecraft' ? 'default' : 'minecraft'))}
+            >
+              <span>{fontMode === 'minecraft' ? 'Minecraft' : 'Default'}</span>
+              <span className="font-mode-switch" aria-hidden="true"><span /></span>
+            </button>
+          </div>
           <label className="theme-picker">
             <span>Appearance</span>
             <select
