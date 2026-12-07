@@ -348,6 +348,19 @@ export default function App() {
             <Connect session={session} onConnect={connectToDevice} onDemo={connectDemo} />
           )}
         </main>
+        {view !== 'wpm' ? (
+          <footer className="app-footer">
+            <a
+              className="button ghost small"
+              href="https://github.com/1ashes/Weikav-Wk68-webdriver"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Source code
+            </a>
+            <p>Made with OpenCode and GitHub Copilot</p>
+          </footer>
+        ) : null}
       </div>
 
       {showBackupPrompt ? (
