@@ -536,76 +536,92 @@ a {
   cursor: not-allowed;
 }
 
-.music-links {
+.music-player {
   min-width: 0;
   padding-top: 10px;
   border-top: 1px solid var(--border);
 }
 
-.music-links summary {
+.music-player summary {
   color: var(--muted);
   font-size: 9.5px;
   line-height: 1.5;
   cursor: pointer;
 }
 
-.music-links summary:hover {
+.music-player summary:hover {
   color: var(--text);
 }
 
-.music-links > p {
+.music-player-note {
   margin: 8px 0;
   color: var(--muted);
   font-size: 8.5px;
   line-height: 1.5;
 }
 
-.music-playlist-link {
-  display: block;
+.music-file-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 36px;
   padding: 7px 8px;
+  overflow: hidden;
   border: 1px solid var(--accent-line);
   border-radius: 6px;
   color: var(--cream);
   font-size: 8.5px;
-  line-height: 1.4;
-  text-decoration: none;
+  cursor: pointer;
 }
 
-.music-playlist-link:hover {
+.music-file-picker:hover {
   background: var(--accent-soft);
 }
 
-.music-track-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  max-height: 210px;
+.music-file-picker:focus-within {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.music-file-picker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.music-file-name {
   margin: 6px 0 0;
-  padding: 0;
-  overflow-y: auto;
-  list-style: none;
-}
-
-.music-track-list a {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 6px 8px;
-  border-radius: 5px;
-  color: var(--text);
-  font-size: 9px;
-  line-height: 1.35;
-  text-decoration: none;
-}
-
-.music-track-list a:hover {
-  background: var(--panel);
-  color: var(--cream);
-}
-
-.music-track-list small {
+  overflow: hidden;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 8.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.music-controls {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.music-controls .button {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 5px;
+}
+
+.music-error {
+  margin: 7px 0 0;
+  color: var(--red);
+  font-size: 8.5px;
+  line-height: 1.5;
+}
+
+.music-player audio {
+  display: none;
 }
 
 .side-spacer {
@@ -2639,7 +2655,7 @@ details > summary {
     overflow-x: auto;
   }
 
-  .music-links {
+  .music-player {
     grid-area: music;
   }
 

@@ -15,18 +15,6 @@ const NAV = [
   { id: 'wpm', label: 'WPM Tester', hint: 'Typing practice' },
 ] as const;
 
-const NCS_TRACKS = [
-  { title: 'We Are', artist: 'Jo Cohen & Whales', url: 'https://ncs.io/jcswweare' },
-  { title: 'Light It Up', artist: 'Robin Hustin x TobiMorrow', url: 'https://ncs.io/lightitup' },
-  { title: 'Why We Lose', artist: 'Cartoon, Jéja & Coleman Trapp', url: 'https://ncs.io/whywelose' },
-  { title: 'Why Do I?', artist: 'Unknown Brain & Bri Tolani', url: 'https://ncs.io/whydoi' },
-  { title: 'Blank', artist: 'Disfigure', url: 'https://ncs.io/blank' },
-  { title: 'Sky High', artist: 'Elektronomia', url: 'https://ncs.io/skyhigh' },
-  { title: 'Heroes Tonight', artist: 'Janji & Johnning', url: 'https://ncs.io/ht' },
-  { title: 'Invincible', artist: 'DEAF KEV', url: 'https://ncs.io/invincible' },
-  { title: 'My Heart', artist: 'Different Heaven & EH!DE', url: 'https://ncs.io/myheart' },
-] as const;
-
 type ViewId = (typeof NAV)[number]['id'] | 'tools';
 
 const BACKUP_PROMPT_DISMISSED_KEY = 'wk68-web:backup-prompt-dismissed';
@@ -126,10 +114,15 @@ export default function App() {
   const [fontMode, setFontMode] = useState<FontMode>(() =>
     window.localStorage.getItem('wk68-web:font') === 'minecraft' ? 'minecraft' : 'default',
   );
+  const [musicSource, setMusicSource] = useState<string | null>(null);
+  const [musicFileName, setMusicFileName] = useState<string | null>(null);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicError, setMusicError] = useState<string | null>(null);
   const [backupPromptDismissed, setBackupPromptDismissed] = useState(
     () => window.localStorage.getItem(BACKUP_PROMPT_DISMISSED_KEY) === 'true',
   );
   const backupPromptButtonRef = useRef<HTMLButtonElement>(null);
+  const musicAudioRef = useRef<HTMLAudioElement>(null);
 
   const connected = session.status === 'connected' || session.status === 'demo';
   const showBackupPrompt = session.status === 'connected' && !backupPromptDismissed;
@@ -149,6 +142,26 @@ export default function App() {
     setBackupPromptDismissed(true);
   };
 
+  const playLocalMusic = async () => {
+    const audio = musicAudioRef.current;
+    if (!audio || !musicSource) return;
+    setMusicError(null);
+    try {
+      await audio.play();
+    } catch {
+      setMusicError('Playback could not start. Try another audio file.');
+    }
+  };
+
+  const pauseLocalMusic = () => musicAudioRef.current?.pause();
+
+  const stopLocalMusic = () => {
+    const audio = musicAudioRef.current;
+    if (!audio) return;
+    audio.pause();
+    audio.currentTime = 0;
+  };
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme =
@@ -160,6 +173,11 @@ export default function App() {
     document.documentElement.dataset.font = fontMode;
     window.localStorage.setItem('wk68-web:font', fontMode);
   }, [fontMode]);
+
+  useEffect(() => {
+    if (!musicSource) return;
+    return () => URL.revokeObjectURL(musicSource);
+  }, [musicSource]);
 
   useEffect(() => {
     if (showBackupPrompt) backupPromptButtonRef.current?.focus();
@@ -247,27 +265,73 @@ export default function App() {
         </div>
 
         {view !== 'wpm' ? (
-          <details className="music-links">
+          <details className="music-player">
             <summary>Take me back to the old times</summary>
-            <p>Open an official track page to listen in another tab.</p>
-            <a
-              className="music-playlist-link"
-              href="https://ncs.io/playlist/ncs-classics-nostalgic-music"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Browse NCS Classics · 150 tracks
-            </a>
-            <ul className="music-track-list">
-              {NCS_TRACKS.map((track) => (
-                <li key={track.title}>
-                  <a href={track.url} target="_blank" rel="noreferrer">
-                    <span>{track.title}</span>
-                    <small>{track.artist}</small>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <p className="music-player-note">Choose a local audio file. It stays in this browser.</p>
+            <label className="music-file-picker">
+              <span>{musicFileName ? 'Change audio file' : 'Choose audio file'}</span>
+              <input
+                type="file"
+                accept="audio/*"
+                aria-label="Choose a local audio file"
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  event.target.value = '';
+                  if (!file) return;
+                  if (file.type && !file.type.startsWith('audio/')) {
+                    setMusicError('Choose an audio file.');
+                    return;
+                  }
+                  musicAudioRef.current?.pause();
+                  setMusicSource(URL.createObjectURL(file));
+                  setMusicFileName(file.name);
+                  setMusicPlaying(false);
+                  setMusicError(null);
+                }}
+              />
+            </label>
+            <p className="music-file-name" aria-live="polite" title={musicFileName ?? undefined}>
+              {musicFileName ?? 'No file selected'}
+            </p>
+            <div className="music-controls" role="group" aria-label="Audio playback controls">
+              <button
+                type="button"
+                className="button ghost small"
+                disabled={!musicSource || musicPlaying}
+                onClick={() => void playLocalMusic()}
+              >
+                Play
+              </button>
+              <button
+                type="button"
+                className="button ghost small"
+                disabled={!musicSource || !musicPlaying}
+                onClick={pauseLocalMusic}
+              >
+                Pause
+              </button>
+              <button
+                type="button"
+                className="button ghost small"
+                disabled={!musicSource}
+                onClick={stopLocalMusic}
+              >
+                Stop
+              </button>
+            </div>
+            {musicError ? <p className="music-error" role="alert">{musicError}</p> : null}
+            <audio
+              ref={musicAudioRef}
+              src={musicSource ?? undefined}
+              preload="none"
+              onPlay={() => setMusicPlaying(true)}
+              onPause={() => setMusicPlaying(false)}
+              onEnded={() => setMusicPlaying(false)}
+              onError={() => {
+                setMusicPlaying(false);
+                setMusicError('This audio file could not be played. Choose another file.');
+              }}
+            />
           </details>
         ) : null}
 
