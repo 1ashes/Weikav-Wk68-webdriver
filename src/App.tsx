@@ -16,7 +16,6 @@ const NAV = [
 ] as const;
 
 const NCS_TRACKS = [
-  { title: 'Fade', artist: 'Alan Walker', url: 'https://www.youtube.com/watch?v=bM7SZ5SBzyY' },
   { title: 'We Are', artist: 'Jo Cohen & Whales', url: 'https://ncs.io/jcswweare' },
   { title: 'Light It Up', artist: 'Robin Hustin x TobiMorrow', url: 'https://ncs.io/lightitup' },
   { title: 'Why We Lose', artist: 'Cartoon, Jéja & Coleman Trapp', url: 'https://ncs.io/whywelose' },
